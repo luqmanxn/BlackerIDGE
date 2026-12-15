@@ -1,7 +1,7 @@
-import { ROLES } from '../src/data'
-import { sendMail } from '../src/shared/mail'
-import { validateApplication } from '../src/shared/validation'
-import { env } from './_env'
+import { ROLES } from '../src/data.js'
+import { sendMail } from '../src/shared/mail.js'
+import { validateApplication } from '../src/shared/validation.js'
+import { env } from './_env.js'
 
 type Req = { method?: string; body?: unknown }
 type Res = { status: (code: number) => Res; json: (body: unknown) => void; setHeader: (name: string, value: string) => void }

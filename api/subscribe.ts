@@ -1,6 +1,6 @@
-import { sendMail } from '../src/shared/mail'
-import { validateSubscribe } from '../src/shared/validation'
-import { env } from './_env'
+import { sendMail } from '../src/shared/mail.js'
+import { validateSubscribe } from '../src/shared/validation.js'
+import { env } from './_env.js'
 
 type Req = { method?: string; body?: unknown }
 type Res = { status: (code: number) => Res; json: (body: unknown) => void; setHeader: (name: string, value: string) => void }
