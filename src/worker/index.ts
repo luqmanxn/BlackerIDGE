@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 
+import { sendMail } from '../shared/mail'
 import { validateApplication, validateBrief, validateSubscribe, type FieldErrors } from '../shared/validation'
 
 // The Worker in front of the static site. The form routes validate input and
@@ -7,6 +8,9 @@ import { validateApplication, validateBrief, validateSubscribe, type FieldErrors
 // briefs and applications. Everything else falls through to the built assets.
 type Env = {
   ASSETS: Fetcher
+  RESEND_API_KEY?: string
+  FORM_TO?: string
+  FORM_FROM?: string
 }
 
 const app = new Hono<{ Bindings: Env }>()
@@ -28,12 +32,40 @@ const badJson = () => Response.json({ error: 'Send a JSON object.' }, { status: 
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
 app.post('/api/briefs', async (c) => {
   const body = await readBody(c.req.raw)
   if (!body) return badJson()
   const errors = validateBrief(body)
   if (Object.keys(errors).length) return invalid(errors)
-  return c.json({ ok: true, reference: reference('BC') }, 201)
+  const referenceId = reference('BC')
+  const services = Array.isArray(body.services) ? body.services.map(String).join(', ') : ''
+  const text = [
+    'New quote request (' + referenceId + ')',
+    '',
+    'Products: ' + services,
+    'Volume: ' + str(body.budget),
+    'Delivery: ' + str(body.timeline),
+    '',
+    'Message:',
+    str(body.message),
+    '',
+    'Name: ' + str(body.name),
+    'Email: ' + str(body.email),
+    'Company: ' + (str(body.company) || '-'),
+    'Website: ' + (str(body.website) || '-'),
+  ].join('\n')
+  const mail = await sendMail({
+    apiKey: c.env.RESEND_API_KEY,
+    from: c.env.FORM_FROM,
+    to: c.env.FORM_TO,
+    replyTo: str(body.email),
+    subject: 'Quote request ' + referenceId + ' — ' + str(body.name),
+    text,
+  })
+  if (!mail.ok) return c.json({ error: mail.error }, 502)
+  return c.json({ ok: true, reference: referenceId }, 201)
 })
 
 app.post('/api/applications', async (c) => {
@@ -41,7 +73,28 @@ app.post('/api/applications', async (c) => {
   if (!body) return badJson()
   const errors = validateApplication(body)
   if (Object.keys(errors).length) return invalid(errors)
-  return c.json({ ok: true, reference: reference('AP') }, 201)
+  const referenceId = reference('AP')
+  const text = [
+    'New job application (' + referenceId + ')',
+    '',
+    'Role: ' + str(body.role),
+    'Name: ' + str(body.name),
+    'Email: ' + str(body.email),
+    'CV or profile: ' + str(body.cv),
+    '',
+    'Note:',
+    str(body.note) || '-',
+  ].join('\n')
+  const mail = await sendMail({
+    apiKey: c.env.RESEND_API_KEY,
+    from: c.env.FORM_FROM,
+    to: c.env.FORM_TO,
+    replyTo: str(body.email),
+    subject: 'Job application ' + referenceId + ' — ' + str(body.role),
+    text,
+  })
+  if (!mail.ok) return c.json({ error: mail.error }, 502)
+  return c.json({ ok: true, reference: referenceId }, 201)
 })
 
 app.post('/api/subscribe', async (c) => {
@@ -49,6 +102,16 @@ app.post('/api/subscribe', async (c) => {
   if (!body) return badJson()
   const errors = validateSubscribe(body)
   if (Object.keys(errors).length) return invalid(errors)
+  const email = str(body.email)
+  const mail = await sendMail({
+    apiKey: c.env.RESEND_API_KEY,
+    from: c.env.FORM_FROM,
+    to: c.env.FORM_TO,
+    replyTo: email,
+    subject: 'Market notes signup',
+    text: 'New market notes signup\n\nEmail: ' + email,
+  })
+  if (!mail.ok) return c.json({ error: mail.error }, 502)
   return c.json({ ok: true }, 201)
 })
 

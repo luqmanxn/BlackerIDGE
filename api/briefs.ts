@@ -1,11 +1,14 @@
+import { sendMail } from '../src/shared/mail'
 import { validateBrief } from '../src/shared/validation'
+import { env } from './_env'
 
 type Req = { method?: string; body?: unknown }
 type Res = { status: (code: number) => Res; json: (body: unknown) => void; setHeader: (name: string, value: string) => void }
 
 const reference = (prefix: string) => `${prefix}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
-export default function handler(req: Req, res: Res) {
+export default async function handler(req: Req, res: Res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     res.status(405).json({ error: 'Method not allowed' })
@@ -16,10 +19,40 @@ export default function handler(req: Req, res: Res) {
     res.status(400).json({ error: 'Send a JSON object.' })
     return
   }
-  const errors = validateBrief(body as Record<string, unknown>)
+  const input = body as Record<string, unknown>
+  const errors = validateBrief(input)
   if (Object.keys(errors).length) {
     res.status(422).json({ error: 'Please check the highlighted fields.', fieldErrors: errors })
     return
   }
-  res.status(201).json({ ok: true, reference: reference('BC') })
+  const referenceId = reference('BC')
+  const services = Array.isArray(input.services) ? input.services.map(String).join(', ') : ''
+  const text = [
+    'New quote request (' + referenceId + ')',
+    '',
+    'Products: ' + services,
+    'Volume: ' + str(input.budget),
+    'Delivery: ' + str(input.timeline),
+    '',
+    'Message:',
+    str(input.message),
+    '',
+    'Name: ' + str(input.name),
+    'Email: ' + str(input.email),
+    'Company: ' + (str(input.company) || '-'),
+    'Website: ' + (str(input.website) || '-'),
+  ].join('\n')
+  const mail = await sendMail({
+    apiKey: env.RESEND_API_KEY,
+    from: env.FORM_FROM,
+    to: env.FORM_TO,
+    replyTo: str(input.email),
+    subject: 'Quote request ' + referenceId + ' — ' + str(input.name),
+    text,
+  })
+  if (!mail.ok) {
+    res.status(502).json({ error: mail.error })
+    return
+  }
+  res.status(201).json({ ok: true, reference: referenceId })
 }
