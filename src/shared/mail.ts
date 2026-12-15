@@ -36,8 +36,9 @@ export async function sendMail({ apiKey, from, to, subject, text, replyTo }: Mai
       }),
     })
     if (!res.ok) {
-      console.error('Resend error', res.status, await res.text().catch(() => ''))
-      return { ok: false, error: 'We could not send your message. Please email us directly at ' + DEFAULT_TO + '.' }
+      const detail = await res.text().catch(() => '')
+      console.error('Resend error', res.status, detail)
+      return { ok: false, error: 'We could not send your message. Please email us directly at ' + DEFAULT_TO + '. [' + res.status + '] ' + detail }
     }
     return { ok: true }
   } catch (err) {
