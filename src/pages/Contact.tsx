@@ -20,10 +20,12 @@ export function Contact() {
           <Card tone="night" className="grid gap-6 p-6 sm:p-8">
             <div>
               <p className="caps text-night-muted">Sales desk</p>
-              <a href={`mailto:${SITE.email}`} className="mt-2 inline-flex min-h-10 items-center text-[clamp(1.2rem,1rem+0.6vw,1.6rem)] tracking-[-0.03em] break-all text-white hov:text-violet-light">
-                {SITE.email}
-              </a>
-              <a href={`mailto:${SITE.email}?subject=Appointment%20request`} className="mt-2 inline-flex min-h-10 items-center text-white underline-offset-4 hov:text-violet-light hov:underline">
+              <div className="mt-2">
+                <a href={`mailto:${SITE.email}`} className="inline-block text-[clamp(1.2rem,1rem+0.6vw,1.6rem)] tracking-[-0.03em] break-all text-white hov:text-violet-light">
+                  {SITE.email}
+                </a>
+              </div>
+              <a href={`mailto:${SITE.email}?subject=Appointment%20request`} className="mt-5 inline-flex min-h-10 items-center text-white underline-offset-4 hov:text-violet-light hov:underline">
                 Schedule an appointment
               </a>
             </div>

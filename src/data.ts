@@ -68,7 +68,7 @@ export const HOME = {
   approachTitle: ['Why buyers', 'choose us'],
   workTitle: ['Recent', 'deliveries'],
   testimonyTitle: ['What buyers', 'say'],
-  clientsLabel: 'Supplying industry across 12 markets',
+  clientsLabel: 'Trusted by leading Pakistani industry',
   cta: {
     title: ['Need coal', 'this month?'],
     body: 'Tell us the grade, volume and delivery port. Our sales team replies with a written quotation within one working day.',
@@ -76,7 +76,7 @@ export const HOME = {
   },
 }
 
-export const CLIENTS = ['Vulcan Steel', 'Kestrel Power', 'Northport Cement', 'Helios Glassworks', 'Tasman Rail', 'Bricklane Utilities', 'Ardent Smelters', 'Caldera Chemicals', 'Southgate Ports', 'Lumen Paper']
+export const CLIENTS = ['Lucky Cement', 'Askari Cement', 'Bestway Cement', 'Maple Leaf Cement', 'Fauji Cement', 'D.G. Khan Cement', 'Attock Cement', 'Cherat Cement', 'Kohat Cement', 'Pakistan Steel Mills']
 
 export type Service = {
   slug: string
@@ -415,6 +415,5 @@ export const CONTACT = {
 }
 
 export const FOOTER = {
-  newsletter: { title: 'Market notes', body: 'One email a month: coal prices, supply news and terminal updates.' },
   legal: `© ${new Date().getFullYear()} Blackridge Coal`,
 }

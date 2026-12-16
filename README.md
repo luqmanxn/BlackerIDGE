@@ -46,7 +46,7 @@ bun run typecheck
 - **What the browser keeps** (`src/lib/storage.ts`): the quote draft, sent
   requests and sent job applications, in `localStorage`.
 - **`src/worker/index.ts`** is the Cloudflare Worker:
-  - `POST /api/briefs`, `POST /api/applications` and `POST /api/subscribe`
+  - `POST /api/briefs` and `POST /api/applications`
     check their input and return `201` (with a `reference` for requests and
     applications), `422` with `fieldErrors` for bad fields, and `400` when the
     body is not a JSON object.

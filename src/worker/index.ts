@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 
 import { sendMail } from '../shared/mail'
-import { validateApplication, validateBrief, validateSubscribe, type FieldErrors } from '../shared/validation'
+import { validateApplication, validateBrief, type FieldErrors } from '../shared/validation'
 
 // The Worker in front of the static site. The form routes validate input and
 // return a reference; connect them to email, a CRM or a D1 table to keep the
@@ -95,24 +95,6 @@ app.post('/api/applications', async (c) => {
   })
   if (!mail.ok) return c.json({ error: mail.error }, 502)
   return c.json({ ok: true, reference: referenceId }, 201)
-})
-
-app.post('/api/subscribe', async (c) => {
-  const body = await readBody(c.req.raw)
-  if (!body) return badJson()
-  const errors = validateSubscribe(body)
-  if (Object.keys(errors).length) return invalid(errors)
-  const email = str(body.email)
-  const mail = await sendMail({
-    apiKey: c.env.RESEND_API_KEY,
-    from: c.env.FORM_FROM,
-    to: c.env.FORM_TO,
-    replyTo: email,
-    subject: 'Market notes signup',
-    text: 'New market notes signup\n\nEmail: ' + email,
-  })
-  if (!mail.ok) return c.json({ error: mail.error }, 502)
-  return c.json({ ok: true }, 201)
 })
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))

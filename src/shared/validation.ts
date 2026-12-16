@@ -72,7 +72,3 @@ export function validateApplication(input: Record<string, unknown>): FieldErrors
   if (input.consent !== true) errors.consent = 'Please agree so we can keep your application.'
   return errors
 }
-
-export function validateSubscribe(input: Record<string, unknown>): FieldErrors {
-  return EMAIL.test(str(input.email)) ? {} : { email: 'Enter a valid email address.' }
-}
