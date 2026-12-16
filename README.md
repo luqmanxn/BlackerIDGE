@@ -65,9 +65,8 @@ bun run typecheck
 | Shadow | `card`, `float`, `violet`, `focus` |
 | Motion | `--duration-fast/base/slow/hero`, `--ease-out-soft`, `--ease-in-out-soft`; keyframes `spin-slow`, `float`, `marquee`, `shimmer` |
 
-The site is light only. With `prefers-reduced-motion`, the knot stops
-turning, the objects stop floating, the marquee stops and figures show their
-final value; fades remain.
+The site is light only. Animations (the turning knot, floating objects,
+marquee and count-up figures) run on every device, whatever the motion setting.
 
 ## Deploy with Freebuff Sites
 

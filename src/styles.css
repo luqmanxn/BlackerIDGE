@@ -183,18 +183,6 @@
   svg {
     user-select: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
 }
 
 /* Top nav underline and colour change, as on the reference page. */
@@ -219,14 +207,6 @@
 }
 .nav-link[data-force~='hover']::after {
   width: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-link {
-    transition-duration: 0.5s !important;
-  }
-  .nav-link::after {
-    transition-duration: 1.2s !important;
-  }
 }
 
 /* Big tight display type: the reference's uppercase grotesk. */

@@ -62,7 +62,7 @@ function Pages() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <BrowserRouter>
         <ToastProvider>
           <ScrollManager />

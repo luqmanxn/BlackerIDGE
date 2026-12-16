@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { animate, motion, useInView, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { animate, motion, useInView, type HTMLMotionProps } from 'motion/react'
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ImgHTMLAttributes, type ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 
@@ -97,17 +97,12 @@ export function Photo({
 export function CountUp({ value, prefix = '', suffix = '' }: { value: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const seen = useInView(ref, { once: true })
-  const reduce = useReducedMotion()
-  const [n, setN] = useState(reduce ? value : 0)
+  const [n, setN] = useState(0)
   useEffect(() => {
     if (!seen) return
-    if (reduce) {
-      setN(value)
-      return
-    }
     const c = animate(0, value, { duration: 1.6, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) })
     return () => c.stop()
-  }, [seen, value, reduce])
+  }, [seen, value])
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}

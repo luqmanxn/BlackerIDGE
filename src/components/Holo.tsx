@@ -8,7 +8,7 @@ import { cx } from '../lib/cx'
   (`holoKnot`, `holoSphere`, ...); when that `src` is empty or
   fails to load, the SVG drawing below stands in. Decorative: hidden from
   screen readers. `motion` adds the slow spin (knot) or float (everything
-  else); both stop under prefers-reduced-motion. `priority` loads the render
+  else); they run on every device. `priority` loads the render
   eagerly (use it above the fold).
 */
 const RENDER = {
